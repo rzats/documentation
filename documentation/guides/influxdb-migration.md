@@ -38,6 +38,56 @@ Tables are automatically created during insert.
 
 There is no need for an upfront schema!
 
+## Authentication
+
+QuestDB supports multiple authentication methods when using InfluxDB clients:
+
+### Basic Authentication
+
+For HTTP Basic Authentication, use username and password credentials:
+
+```python
+from influxdb_client import InfluxDBClient
+
+# Basic authentication
+client = InfluxDBClient(
+    url="http://localhost:9000",
+    username="admin",
+    password="quest"
+)
+```
+
+### Token Authentication (Enterprise)
+
+QuestDB Enterprise supports token-based authentication:
+
+```python
+from influxdb_client import InfluxDBClient
+
+# Token authentication (Enterprise feature)
+client = InfluxDBClient(
+    url="http://localhost:9000",
+    token="your-jwt-token-here"
+)
+```
+
+### No Authentication (Development)
+
+For development environments, you can disable authentication:
+
+```python
+from influxdb_client import InfluxDBClient
+
+# No authentication (development only)
+client = InfluxDBClient(url="http://localhost:9000", token="")
+```
+
+:::info
+Always use authentication in production environments. The default credentials (`admin:quest`) should be changed for production use.
+:::
+
+For more detailed information about authentication setup, see the [Basic Authentication guide](/docs/guides/basic-auth/).
+
 ## Example with InfluxDB's Python client
 
 Our example is adapted from the
@@ -74,10 +124,14 @@ from influxdb_client import InfluxDBClient, Point, WritePrecision
 from influxdb_client.client.write_api import SYNCHRONOUS
 
 # Create a new client - note the QuestDB HTTP port (9000)
-# Pass the username and password for basic auth
-# If Enterprise, swap clients to use below username & password string:
-# client = InfluxDBClient(url="http://localhost:9000", username="admin", password="questdb")
-client = InfluxDBClient(url="http://localhost:9000", token="")
+# For basic authentication, use username and password:
+client = InfluxDBClient(url="http://localhost:9000", username="admin", password="quest")
+
+# For token-based authentication (Enterprise feature):
+# client = InfluxDBClient(url="http://localhost:9000", token="your-token-here")
+
+# For no authentication (development only):
+# client = InfluxDBClient(url="http://localhost:9000", token="")
 
 # Use blocking write client for writes to desired bucket
 write_api = client.write_api(write_options=SYNCHRONOUS)
@@ -237,7 +291,7 @@ this with a small configuration change:
 
 ## Migrating from InfluxDB with Telegraf
 
-Looking for instructions on how to migrate from InfluxDB with Telegraf? 
+Looking for instructions on how to migrate from InfluxDB with Telegraf?
 
 Check out this [community post](https://community.questdb.com/t/datamigration-from-influxdb-to-questdb-with-telegraf/182).
 

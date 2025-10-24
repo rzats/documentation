@@ -593,6 +593,7 @@ module.exports = {
         "guides/architecture/networking-layer",
         "guides/architecture/replication-layer",
         "guides/architecture/security",
+        "guides/basic-auth",
         "guides/architecture/observability",
         "guides/architecture/web-console",
       ],
